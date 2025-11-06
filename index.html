@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Tour & Travel – Bilingual Template</title>
+  <meta name="description" content="Modern, responsive tour & travel template with EN/AR support, booking, login modal, referral capture, and chat placeholders."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand:#1e88e5; --ink:#0b1324; --muted:#5b6474; --bg:#f7f9fc; --white:#fff; --line:#e6eaf0;
+      --radius:16px; --shadow:0 12px 30px rgba(10,17,34,.08); --maxw:1200px;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+    [dir="rtl"] body{font-family:Tajawal, Inter, system-ui, Segoe UI, Roboto, Arial, sans-serif}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:var(--maxw);margin-inline:auto;padding:0 clamp(16px,2vw,24px)}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:1px solid var(--line)}
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:.75rem}
+    .logo{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#6ec0ff)}
+    .menu{display:flex;gap:18px;align-items:center}
+    .menu a{font-weight:600}
+    .btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--brand);color:#fff;border-radius:12px;padding:.65rem .95rem;font-weight:700;box-shadow:var(--shadow);border:0}
+    .btn.alt{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+    .lang{display:inline-flex;gap:6px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+    .lang button{background:#fff;border:0;padding:.45rem .7rem;font-weight:700}
+    .lang .active{background:var(--brand);color:#fff}
+
+    /* Hero */
+    .hero{background:linear-gradient(180deg,#fff,#eef5ff);padding:clamp(36px,6vw,96px) 0}
+    .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+    .eyebrow{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.35rem .7rem;color:var(--muted)}
+    h1{font-size:clamp(1.8rem,4vw,2.8rem);margin:.4rem 0}
+    .lead{font-size:1.15rem;color:var(--muted);margin:0 0 14px}
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .chip{border:1px solid var(--line);border-radius:999px;padding:.35rem .7rem;background:#fff}
+
+    /* Sections */
+    section{padding:56px 0}
+    h2{font-size:clamp(1.3rem,3vw,1.9rem);margin:0 0 8px}
+    .muted{color:var(--muted)}
+    .grid{display:grid;gap:18px}
+    .cols-3{grid-template-columns:repeat(3,1fr)}
+    @media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.cols-3{grid-template-columns:1fr 1fr}}
+    @media (max-width:560px){.cols-3{grid-template-columns:1fr}}
+    .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+
+    /* Forms */
+    input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;outline:none}
+    textarea{min-height:110px;resize:vertical}
+
+    /* Footer */
+    footer{background:#0c1426;color:#cbd5e1;padding:36px 0;margin-top:24px}
+    footer a{color:#cbd5e1}
+
+    /* Modals */
+    dialog{border:none;border-radius:16px;max-width:min(720px,92vw);padding:0;overflow:hidden}
+    dialog header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:#fff}
+    dialog .content{padding:16px;background:#fff}
+
+    .badge{display:inline-block;padding:.25rem .5rem;border-radius:8px;background:#eaf3ff;color:#135aa1;font-weight:700;font-size:.8rem}
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home"><span class="logo" aria-hidden="true"></span><b data-i18n="brand">SkyWay Tours</b></a>
+      <nav class="menu" aria-label="Primary">
+        <a href="#tours" data-i18n="nav.tours">Tours</a>
+        <a href="#booking" data-i18n="nav.booking">Booking</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <button class="btn alt" id="loginBtn" data-i18n="nav.login">Login</button>
+        <div class="lang" role="group" aria-label="Language switcher">
+          <button id="langEn" class="active">EN</button>
+          <button id="langAr">AR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container wrap">
+      <div>
+        <span class="eyebrow" data-i18n="hero.eyebrow">Tailored Experiences • 24/7 Support</span>
+        <h1 data-i18n="hero.title">Explore the world with a modern booking experience</h1>
+        <p class="lead" data-i18n="hero.lead">Fast, friendly, and flexible tours with instant confirmations and easy changes.</p>
+        <div class="chips">
+          <span class="chip" data-i18n="hero.c1">Flexible dates</span>
+          <span class="chip" data-i18n="hero.c2">Best-price guarantee</span>
+          <span class="chip" data-i18n="hero.c3">Arabic support</span>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <a href="#booking" class="btn" data-i18n="cta.book">Book a Tour</a>
+          <a href="#tours" class="btn alt" data-i18n="cta.browse">Browse Tours</a>
+        </div>
+      </div>
+      <div class="card" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=2000&auto=format&fit=crop" alt="Mountain tour"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOURS -->
+  <section id="tours">
+    <div class="container">
+      <h2 data-i18n="tours.title">Popular Tours</h2>
+      <p class="muted" data-i18n="tours.sub">Handpicked itineraries with trusted local partners.</p>
+      <div class="grid cols-3" style="margin-top:12px">
+        <article class="card"><span class="badge" data-i18n="tours.badge">New</span><h3>Alpine Escape</h3><p class="muted">5 days • Hotel • Guide</p><button class="btn" onclick="scrollToBooking()" data-i18n="tours.book">Book</button></article>
+        <article class="card"><span class="badge" data-i18n="tours.badge">New</span><h3>Desert Safari</h3><p class="muted">2 days • Camp • 4x4</p><button class="btn" onclick="scrollToBooking()" data-i18n="tours.book">Book</button></article>
+        <article class="card"><span class="badge" data-i18n="tours.badge">New</span><h3>City Lights</h3><p class="muted">3 days • Museum • Food</p><button class="btn" onclick="scrollToBooking()" data-i18n="tours.book">Book</button></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING (Management-ready structure) -->
+  <section id="booking" style="background:#fff">
+    <div class="container">
+      <h2 data-i18n="booking.title">Booking</h2>
+      <p class="muted" data-i18n="booking.sub">Select your tour and dates. Confirmation emails are automated.</p>
+      <form class="grid" style="grid-template-columns:1fr 1fr;gap:14px" onsubmit="demoSubmit(event)">
+        <label>
+          <span class="muted" data-i18n="booking.tour">Tour</span>
+          <select required>
+            <option>Alpine Escape</option>
+            <option>Desert Safari</option>
+            <option>City Lights</option>
+          </select>
+        </label>
+        <label>
+          <span class="muted" data-i18n="booking.travelers">Travelers</span>
+          <input type="number" min="1" value="2" required />
+        </label>
+        <label>
+          <span class="muted" data-i18n="booking.start">Start date</span>
+          <input type="date" required />
+        </label>
+        <label>
+          <span class="muted" data-i18n="booking.end">End date</span>
+          <input type="date" required />
+        </label>
+        <label class="full">
+          <span class="muted" data-i18n="booking.notes">Notes</span>
+          <textarea placeholder="Preferences, accessibility, etc."></textarea>
+        </label>
+        <label>
+          <span class="muted" data-i18n="booking.ref">Referral code (optional)</span>
+          <input id="refCode" placeholder="ABC123"/>
+        </label>
+        <div>
+          <button class="btn" type="submit" data-i18n="booking.submit">Confirm Booking</button>
+          <span id="bookStatus" class="muted" style="margin-inline-start:8px"></span>
+        </div>
+      </form>
+      <p class="muted" style="margin-top:8px" data-i18n="booking.note">* On production, this triggers automated emails for confirmation/cancellation.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT + LIVE CHAT PLACEHOLDERS -->
+  <section id="contact">
+    <div class="container grid" style="grid-template-columns:1fr 1fr;gap:18px">
+      <div class="card">
+        <h2 data-i18n="contact.title">Contact</h2>
+        <p class="muted">hello@skyway.tours • +1 (555) 555‑5555</p>
+        <p class="muted" data-i18n="contact.desc">We offer live staff support and an AI assistant. Use the widget at the corner.</p>
+        <div class="chips">
+          <span class="chip">WhatsApp</span>
+          <span class="chip">Messenger</span>
+          <span class="chip">Email</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3 data-i18n="chat.title">Live Chat Integrations</h3>
+        <p class="muted" data-i18n="chat.sub">Embed Tidio/Zendesk/HubSpot for human agents + AI bot.</p>
+        <div style="height:160px;border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center" aria-label="Chat widget slot">
+          <span class="muted" data-i18n="chat.slot">Chat widget loads here…</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap">
+      <div>
+        <b>SkyWay Tours</b>
+        <p class="muted">© 2025 • All rights reserved</p>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <a href="#" class="chip">Facebook</a>
+        <a href="#" class="chip">Instagram</a>
+        <a href="#" class="chip">YouTube</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LOGIN MODAL (optional login section) -->
+  <dialog id="loginModal">
+    <header>
+      <strong data-i18n="login.title">Login</strong>
+      <button class="btn alt" id="closeLogin" aria-label="Close">Close</button>
+    </header>
+    <div class="content">
+      <form class="grid" style="grid-template-columns:1fr;gap:12px" onsubmit="demoLogin(event)">
+        <input type="email" required placeholder="Email"/>
+        <input type="password" required placeholder="Password"/>
+        <button class="btn" type="submit" data-i18n="login.submit">Sign in</button>
+        <p class="muted" data-i18n="login.note">In production, connect to your auth (WordPress / custom).</p>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    // Simple i18n strings
+    const STRINGS = {
+      en: {
+        brand:"SkyWay Tours",
+        "nav.tours":"Tours","nav.booking":"Booking","nav.contact":"Contact","nav.login":"Login",
+        "hero.eyebrow":"Tailored Experiences • 24/7 Support",
+        "hero.title":"Explore the world with a modern booking experience",
+        "hero.lead":"Fast, friendly, and flexible tours with instant confirmations and easy changes.",
+        "hero.c1":"Flexible dates","hero.c2":"Best-price guarantee","hero.c3":"Arabic support",
+        "cta.book":"Book a Tour","cta.browse":"Browse Tours",
+        "tours.title":"Popular Tours","tours.sub":"Handpicked itineraries with trusted local partners.","tours.badge":"New","tours.book":"Book",
+        "booking.title":"Booking","booking.sub":"Select your tour and dates. Confirmation emails are automated.",
+        "booking.tour":"Tour","booking.travelers":"Travelers","booking.start":"Start date","booking.end":"End date","booking.notes":"Notes","booking.ref":"Referral code (optional)","booking.submit":"Confirm Booking","booking.note":"* On production, this triggers automated emails for confirmation/cancellation.",
+        "contact.title":"Contact","contact.desc":"We offer live staff support and an AI assistant. Use the widget at the corner.",
+        "chat.title":"Live Chat Integrations","chat.sub":"Embed Tidio/Zendesk/HubSpot for human agents + AI bot.","chat.slot":"Chat widget loads here…",
+        "login.title":"Login","login.submit":"Sign in","login.note":"In production, connect to your auth (WordPress / custom)."
+      },
+      ar: {
+        brand:"سكاي واي تورز",
+        "nav.tours":"الجولات","nav.booking":"الحجز","nav.contact":"اتصل بنا","nav.login":"تسجيل الدخول",
+        "hero.eyebrow":"رحلات مخصصة • دعم على مدار الساعة",
+        "hero.title":"اكتشف العالم بتجربة حجز عصرية",
+        "hero.lead":"رحلات سريعة ومرنة مع تأكيدات فورية وتعديلات سهلة.",
+        "hero.c1":"تواريخ مرنة","hero.c2":"أفضل سعر مضمون","hero.c3":"دعم باللغة العربية",
+        "cta.book":"احجز جولة","cta.browse":"تصفح الجولات",
+        "tours.title":"الجولات الشائعة","tours.sub":"برامج منتقاة مع شركاء موثوقين.","tours.badge":"جديد","tours.book":"احجز",
+        "booking.title":"الحجز","booking.sub":"اختر جولتك وتواريخك. يتم إرسال رسائل التأكيد تلقائيًا.",
+        "booking.tour":"الجولة","booking.travelers":"عدد المسافرين","booking.start":"تاريخ البداية","booking.end":"تاريخ النهاية","booking.notes":"ملاحظات","booking.ref":"رمز الإحالة (اختياري)","booking.submit":"تأكيد الحجز","booking.note":"* في الإنتاج يتم تشغيل رسائل البريد للتأكيد/الإلغاء.",
+        "contact.title":"اتصل بنا","contact.desc":"يتوفر دعم مباشر و روبوت ذكاء اصطناعي. استخدم ودجت الدردشة.",
+        "chat.title":"تكاملات الدردشة الحية","chat.sub":"أدمج Tidio/Zendesk/HubSpot للوكلاء والبوت.","chat.slot":"سيتم تحميل ودجت الدردشة هنا…",
+        "login.title":"تسجيل الدخول","login.submit":"دخول","login.note":"في الإنتاج اربطه بنظام المصادقة."
+      }
+    };
+
+    // Language switcher with RTL handling
+    const setLang = (lang)=>{
+      const root = document.documentElement;
+      document.documentElement.setAttribute('lang', lang);
+      document.documentElement.setAttribute('dir', lang==='ar' ? 'rtl' : 'ltr');
+      document.documentElement.dataset.lang = lang;
+      const dict = STRINGS[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el=>{ const key=el.dataset.i18n; if(dict[key]) el.textContent = dict[key]; });
+      document.getElementById('langEn').classList.toggle('active', lang==='en');
+      document.getElementById('langAr').classList.toggle('active', lang==='ar');
+    };
+    document.getElementById('langEn').addEventListener('click', ()=>setLang('en'));
+    document.getElementById('langAr').addEventListener('click', ()=>setLang('ar'));
+
+    // Preserve referral code via URL ?ref=CODE and store in localStorage
+    const params = new URLSearchParams(location.search);
+    const ref = params.get('ref');
+    if(ref){ localStorage.setItem('refCode', ref); }
+    const refInput = document.getElementById('refCode');
+    if(refInput){ refInput.value = localStorage.getItem('refCode') || '' }
+
+    // Booking form demo submit (simulate email + booking creation)
+    function demoSubmit(e){
+      e.preventDefault();
+      document.getElementById('bookStatus').textContent = (document.documentElement.dataset.lang==='ar') ? 'تم إرسال طلبك! (عرض توضيحي)' : 'Your request has been sent! (demo)';
+    }
+
+    // Login modal
+    const loginBtn = document.getElementById('loginBtn');
+    const loginModal = document.getElementById('loginModal');
+    const closeLogin = document.getElementById('closeLogin');
+    loginBtn.addEventListener('click', ()=>loginModal.showModal());
+    closeLogin.addEventListener('click', ()=>loginModal.close());
+    function demoLogin(e){ e.preventDefault(); loginModal.close(); }
+
+    function scrollToBooking(){ document.getElementById('booking').scrollIntoView({behavior:'smooth'}) }
+
+    // Initialize language from saved preference or browser
+    const preferred = localStorage.getItem('lang') || (navigator.language||'en').startsWith('ar') ? 'ar' : 'en';
+    setLang(preferred);
+    document.getElementById('langEn').addEventListener('click', ()=>localStorage.setItem('lang','en'));
+    document.getElementById('langAr').addEventListener('click', ()=>localStorage.setItem('lang','ar'));
+  </script>
+
+  <!--
+    NOTES FOR INTEGRATION
+    - Live Chat: paste provider script (e.g., Tidio/Zendesk/HubSpot) just before </body>.
+    - Booking: connect form to your booking backend or plugin (e.g., WordPress Amelia/Bookly) via endpoint.
+    - Emails: call your backend on submit; send transactional emails via SMTP provider (Mailgun/Sendgrid).
+    - Referral: use stored ?ref param to attribute bookings; wire to affiliate/referral system in admin.
+  -->
+</body>
+</html>
